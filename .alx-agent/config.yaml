@@ -1,0 +1,47 @@
+version: 1
+
+defaults:
+  model: deepseek-flash
+
+execution:
+  max_parallel_jobs: 1
+  timeout_minutes: 30
+  cpu_limit: 2
+  memory_limit_mb: 2048
+  disk_limit_mb: 4096
+  max_processes: 256
+
+git:
+  base_branch: main
+  branch_prefix: agent/
+  draft_pull_request: true
+  auto_merge: false
+  auto_deploy: false
+
+access:
+  default: deny
+  allowed_users:
+    - 315848375
+  require_write_access: true
+
+privacy:
+  allow_free_models: false
+  allow_paid_models: true
+  require_no_training: false
+
+models:
+  allowed:
+    - deepseek-flash
+
+network:
+  policy: restricted
+  allowed_hosts:
+    - opencode.ai
+
+testing:
+  mode: targeted
+  allow_full_acceptance: false
+
+publication:
+  sensitive_paths: block
+  denied_globs: []
