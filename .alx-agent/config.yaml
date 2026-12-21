@@ -25,13 +25,14 @@ access:
   require_write_access: true
 
 privacy:
-  allow_free_models: false
+  allow_free_models: true
   allow_paid_models: true
   require_no_training: false
 
 models:
   allowed:
     - deepseek-flash
+    - savant-free
 
 network:
   policy: restricted
